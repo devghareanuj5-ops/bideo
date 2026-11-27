@@ -14,11 +14,13 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --platforms=android --org com.bideofree --project-name bideo_free .
-      - run: unzip -o BideoFreeClone_Flutter_Project.zip -x ".github/*" "android/build.gradle.kts" "android/settings.gradle.kts" "android/app/build.gradle.kts"
+      - run: rm -rf android/app/src/main/kotlin/com/bideofree/bideo_free
+      - run: unzip -o BideoFreeClone_Flutter_Project.zip -x ".github/*" "android/build.gradle.kts" "android/settings.gradle.kts" "android/app/build.gradle.kts" "android/app/src/main/res/values/styles.xml"
       - run: |
           sed -i 's/com.bideofree.bideo_free/com.bideofree.app/g' android/app/build.gradle.kts
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g' android/app/build.gradle.kts
           sed -i 's/ffmpeg_kit_flutter_new: \^1.6.1/ffmpeg_kit_flutter_new: ^4.7.2/g' pubspec.yaml
+          sed -i "/package:crypto\/crypto.dart/d" lib/services/edge_tts_service.dart
       - run: flutter pub get
       - run: flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
