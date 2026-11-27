@@ -1,0 +1,22 @@
+name: Build Free Bideo Clone APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o BideoFreeClone_Flutter_Project.zip -x ".github/*"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bideo-free-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
