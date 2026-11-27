@@ -5,7 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o BideoFreeClone_Flutter_Project.zip -x ".github/*"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +13,13 @@ jobs:
         with:
           channel: stable
           cache: true
+      - run: flutter create --platforms=android --org com.bideofree --project-name bideo_free .
+      - run: unzip -o BideoFreeClone_Flutter_Project.zip -x ".github/*" "android/build.gradle.kts" "android/settings.gradle.kts" "android/app/build.gradle.kts"
+      - run: |
+          sed -i 's/com.bideofree.bideo_free/com.bideofree.app/g' android/app/build.gradle.kts
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g' android/app/build.gradle.kts
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
           name: bideo-free-release-apk
